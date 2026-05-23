@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Understand the election process, critical timelines, and voting steps with our interactive assistant. Create a personalized voting plan, test your civic knowledge, and chat with CivicBot.">
+    <title>Interactive Election Assistant & Voting Planner</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z" fill="currentColor"/>
+                </svg>
+                <span>CivicSphere</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" fill="currentColor"/>
+                </svg>
+            </button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link active">Dashboard</a>
+                <a href="#timeline" class="nav-link">Timeline</a>
+                <a href="#guide" class="nav-link">Voting Steps</a>
+                <a href="#assistant" class="nav-link">CivicBot</a>
+                <a href="#quiz" class="nav-link">Civic Trivia</a>
+                <a href="#planner" class="nav-link">Plan Builder</a>
+            </nav>
+            <div class="theme-toggle-container">
+                <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                    <!-- Moon Icon (Dark Mode Default) -->
+                    <svg class="theme-icon moon-icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-9 8.3-9.9.5-.1.9.3.8.8-.4 1.5-.2 3 .5 4.4.9 1.7 2.4 3 4.2 3.6 1.4.5 3 .5 4.4-.1.5-.2.9.2.8.7-.9 4.8-5.1 8.3-9.9 8.3-1.6 0-3.1-.4-4.5-1.1" fill="currentColor"/>
+                    </svg>
+                    <!-- Sun Icon -->
+                    <svg class="theme-icon sun-icon hidden" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-glow"></div>
+            <div class="container hero-container">
+                <div class="hero-info">
+                    <span class="badge">Your Democracy Companion</span>
+                    <h1>Understand Your Vote, <br><span class="gradient-text">Shape the Future</span></h1>
+                    <p class="hero-lead">Democracy works best when everyone participates. Explore interactive election timelines, test your civics trivia, chat with our voting chatbot, and build your personalized step-by-step voting plan.</p>
+                    <div class="hero-cta-buttons">
+                        <a href="#planner" class="btn btn-primary">Build My Voting Plan</a>
+                        <a href="#timeline" class="btn btn-secondary">Explore Timelines</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="glass-card countdown-card">
+                        <h3>General Election Countdown</h3>
+                        <p class="countdown-subtitle">Target Date: Tuesday, November 3, 2026</p>
+                        <div class="countdown-timer" id="countdown">
+                            <div class="timer-box">
+                                <span class="timer-number" id="days">--</span>
+                                <span class="timer-label">Days</span>
+                            </div>
+                            <div class="timer-box">
+                                <span class="timer-number" id="hours">--</span>
+                                <span class="timer-label">Hours</span>
+                            </div>
+                            <div class="timer-box">
+                                <span class="timer-number" id="minutes">--</span>
+                                <span class="timer-label">Min</span>
+                            </div>
+                            <div class="timer-box">
+                                <span class="timer-number" id="seconds">--</span>
+                                <span class="timer-label">Sec</span>
+                            </div>
+                        </div>
+                        <div class="quick-status">
+                            <span class="pulse-dot"></span>
+                            <span id="countdown-status">Ready to prepare? Let's get started.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="timeline-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Chronological Roadmap</span>
+                    <h2>Election Process Timeline</h2>
+                    <p>The journey from campaigning to inauguration. Click each phase to reveal critical activities and actions required.</p>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <!-- Timeline node 1 -->
+                    <div class="timeline-item" data-index="0">
+                        <div class="timeline-badge">
+                            <span>01</span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-meta">January - June (Election Year)</div>
+                            <h3 class="timeline-title">Primaries & Caucuses</h3>
+                            <p class="timeline-desc">States vote to select political party candidates. Two main voting methods: Primaries (run by state governments via secret ballot) and Caucuses (run by parties via local public meetings).</p>
+                            <div class="timeline-details hidden">
+                                <hr class="card-divider">
+                                <h4>Key Details:</h4>
+                                <ul>
+                                    <li><strong>Primary Election Types:</strong> Closed (only registered party members can vote), Open (any voter can participate regardless of party affiliation), and Semi-Closed.</li>
+                                    <li><strong>Super Tuesday:</strong> Typically in March, the day when the largest number of states hold primary elections.</li>
+                                    <li><strong>Voter Action:</strong> Check if your state holds a caucus or primary and register with a political party if your state has closed primaries.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-text toggle-details-btn">Show Details <span class="arrow">↓</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline node 2 -->
+                    <div class="timeline-item" data-index="1">
+                        <div class="timeline-badge">
+                            <span>02</span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-meta">July - August</div>
+                            <h3 class="timeline-title">National Conventions</h3>
+                            <p class="timeline-desc">Political parties host massive conventions to officially nominate their Presidential and Vice Presidential candidates, unify the party, and establish their policy platforms.</p>
+                            <div class="timeline-details hidden">
+                                <hr class="card-divider">
+                                <h4>Key Details:</h4>
+                                <ul>
+                                    <li><strong>Delegates:</strong> Pledged delegates won during primaries cast their votes to formally nominate candidates.</li>
+                                    <li><strong>Party Platforms:</strong> The party writes and adopts its official stance on critical national issues, defining its ideology.</li>
+                                    <li><strong>Voter Action:</strong> Watch the conventions to understand the candidates' core platforms, policy promises, and vision.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-text toggle-details-btn">Show Details <span class="arrow">↓</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline node 3 -->
+                    <div class="timeline-item" data-index="2">
+                        <div class="timeline-badge">
+                            <span>03</span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-meta">September - October</div>
+                            <h3 class="timeline-title">General Election Debates</h3>
+                            <p class="timeline-desc">Nominated candidates square off in nationally televised debates to argue their policies and respond directly to questions about domestic and foreign affairs.</p>
+                            <div class="timeline-details hidden">
+                                <hr class="card-divider">
+                                <h4>Key Details:</h4>
+                                <ul>
+                                    <li><strong>Format:</strong> Structured debates moderated by journalists, designed to compare candidates head-to-head.</li>
+                                    <li><strong>Vice Presidential Debate:</strong> Typically one debate is held specifically for the running mates.</li>
+                                    <li><strong>Voter Action:</strong> Listen closely to candidates' stances on issues important to you and look up fact-checks of claims made.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-text toggle-details-btn">Show Details <span class="arrow">↓</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline node 4 -->
+                    <div class="timeline-item" data-index="3">
+                        <div class="timeline-badge">
+                            <span>04</span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-meta">October - November</div>
+                            <h3 class="timeline-title">Registration & Mail-in Voting</h3>
+                            <p class="timeline-desc">Voters register or verify their status before state deadlines, and early/mail-in ballots begin circulating. This is the busiest period of voter preparation.</p>
+                            <div class="timeline-details hidden">
+                                <hr class="card-divider">
+                                <h4>Key Details:</h4>
+                                <ul>
+                                    <li><strong>Deadlines:</strong> State registration deadlines range from 30 days before the election to same-day registration at the polls.</li>
+                                    <li><strong>No-Excuse Mail-In vs. Absentee:</strong> Some states allow anyone to vote by mail, while others require a valid excuse (e.g., travel or illness).</li>
+                                    <li><strong>Voter Action:</strong> Double-check your voter registration status and request an absentee ballot early if voting by mail.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-text toggle-details-btn">Show Details <span class="arrow">↓</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline node 5 -->
+                    <div class="timeline-item" data-index="4">
+                        <div class="timeline-badge">
+                            <span>05</span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-meta">Tuesday after first Monday of November</div>
+                            <h3 class="timeline-title">General Election Day</h3>
+                            <p class="timeline-desc">Millions of citizens cast their ballots nationwide at local polling booths. The popular vote determines which slate of electors representing each state is chosen.</p>
+                            <div class="timeline-details hidden">
+                                <hr class="card-divider">
+                                <h4>Key Details:</h4>
+                                <ul>
+                                    <li><strong>Polling Hours:</strong> Differ by state, but generally open early in the morning and close in the evening.</li>
+                                    <li><strong>Voter Rights:</strong> If you are in line when polls close, you have the right to vote. You also have the right to ask for a provisional ballot if your name is not on the roster.</li>
+                                    <li><strong>Voter Action:</strong> Locate your correct polling place, bring required identification, and cast your ballot.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-text toggle-details-btn">Show Details <span class="arrow">↓</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline node 6 -->
+                    <div class="timeline-item" data-index="5">
+                        <div class="timeline-badge">
+                            <span>06</span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-meta">December - January</div>
+                            <h3 class="timeline-title">Electoral College & Certification</h3>
+                            <p class="timeline-desc">Electors meet in their respective states to cast official votes for President and Vice President. Congress then meets in a joint session to count and certify those votes.</p>
+                            <div class="timeline-details hidden">
+                                <hr class="card-divider">
+                                <h4>Key Details:</h4>
+                                <ul>
+                                    <li><strong>Electoral Votes:</strong> A candidate must win a majority of 270 out of 538 electoral votes to win the presidency.</li>
+                                    <li><strong>Safe Harbor Deadline:</strong> States must resolve any disputes and certify their final vote counts by this date in December.</li>
+                                    <li><strong>Congressional Count:</strong> On January 6th, Congress meets to count electoral votes, presided over by the Vice President.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-text toggle-details-btn">Show Details <span class="arrow">↓</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline node 7 -->
+                    <div class="timeline-item" data-index="6">
+                        <div class="timeline-badge">
+                            <span>07</span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-meta">January 20 (Following Year)</div>
+                            <h3 class="timeline-title">Inauguration Day</h3>
+                            <p class="timeline-desc">The President-elect takes the oath of office on the steps of the U.S. Capitol, officially beginning their four-year term.</p>
+                            <div class="timeline-details hidden">
+                                <hr class="card-divider">
+                                <h4>Key Details:</h4>
+                                <ul>
+                                    <li><strong>Oath of Office:</strong> "I do solemnly swear (or affirm) that I will faithfully execute the Office of President of the United States..."</li>
+                                    <li><strong>Executive Transition:</strong> A peaceful transfer of power where federal agencies hand over responsibilities to the incoming administration.</li>
+                                    <li><strong>Civic Engagement:</strong> The election cycle concludes, and citizens hold the elected officials accountable to their promises.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-text toggle-details-btn">Show Details <span class="arrow">↓</span></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Voting Steps Guide Section -->
+        <section id="guide" class="guide-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Action Checklist</span>
+                    <h2>Step-by-Step Guide to Voting</h2>
+                    <p>Are you fully prepared to vote? Track your progress across the five critical stages of voting preparation.</p>
+                </div>
+
+                <div class="progress-container glass-card">
+                    <div class="progress-header">
+                        <span>Your Voting Readiness Progress</span>
+                        <span class="progress-percentage" id="progressPct">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="steps-grid">
+                    <!-- Step 1 -->
+                    <div class="step-card glass-card" id="step1-card">
+                        <div class="step-num-icon">
+                            <div class="step-number">1</div>
+                            <div class="step-checkbox-wrapper">
+                                <input type="checkbox" id="check-step1" class="step-checkbox">
+                                <label for="check-step1" class="custom-checkbox"></label>
+                            </div>
+                        </div>
+                        <h3>Confirm Eligibility</h3>
+                        <p class="step-brief">Verify you meet all legal requirements to register and vote in U.S. elections.</p>
+                        <ul class="step-list">
+                            <li>Must be a U.S. citizen (born or naturalized)</li>
+                            <li>Meet your state’s residency requirements</li>
+                            <li>Be at least 18 years old by Election Day</li>
+                            <li>Check criminal record status (rules vary by state)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card glass-card" id="step2-card">
+                        <div class="step-num-icon">
+                            <div class="step-number">2</div>
+                            <div class="step-checkbox-wrapper">
+                                <input type="checkbox" id="check-step2" class="step-checkbox">
+                                <label for="check-step2" class="custom-checkbox"></label>
+                            </div>
+                        </div>
+                        <h3>Register to Vote</h3>
+                        <p class="step-brief">Submit your registration details online, by mail, or in person before the state deadline.</p>
+                        <ul class="step-list">
+                            <li>Check current registration status online</li>
+                            <li>Register online or request a paper form</li>
+                            <li>Update address if you recently moved</li>
+                            <li>Note state-specific registration deadlines</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card glass-card" id="step3-card">
+                        <div class="step-num-icon">
+                            <div class="step-number">3</div>
+                            <div class="step-checkbox-wrapper">
+                                <input type="checkbox" id="check-step3" class="step-checkbox">
+                                <label for="check-step3" class="custom-checkbox"></label>
+                            </div>
+                        </div>
+                        <h3>Research Your Ballot</h3>
+                        <p class="step-brief">Familiarize yourself with the candidates, measures, and ballot questions ahead of time.</p>
+                        <ul class="step-list">
+                            <li>Find your official sample ballot online</li>
+                            <li>Research Federal, State, and Local offices</li>
+                            <li>Review voter guides and non-partisan analysis</li>
+                            <li>Understand local ballot initiatives (props/measures)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-card glass-card" id="step4-card">
+                        <div class="step-num-icon">
+                            <div class="step-number">4</div>
+                            <div class="step-checkbox-wrapper">
+                                <input type="checkbox" id="check-step4" class="step-checkbox">
+                                <label for="check-step4" class="custom-checkbox"></label>
+                            </div>
+                        </div>
+                        <h3>Make a Voting Plan</h3>
+                        <p class="step-brief">Decide how, when, and where you will cast your ballot to avoid last-minute stress.</p>
+                        <ul class="step-list">
+                            <li>Choose: In-Person on Election Day, Early, or Mail-In</li>
+                            <li>Check your polling place location and hours</li>
+                            <li>Plan transit, work schedules, or childcare needs</li>
+                            <li>Verify required ID to bring to the polls</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="step-card glass-card" id="step5-card">
+                        <div class="step-num-icon">
+                            <div class="step-number">5</div>
+                            <div class="step-checkbox-wrapper">
+                                <input type="checkbox" id="check-step5" class="step-checkbox">
+                                <label for="check-step5" class="custom-checkbox"></label>
+                            </div>
+                        </div>
+                        <h3>Cast & Track Ballot</h3>
+                        <p class="step-brief">Submit your ballot and verify it has been successfully counted by election officials.</p>
+                        <ul class="step-list">
+                            <li>Vote in person or sign & mail your ballot envelope</li>
+                            <li>If voting by mail, drop off at secure box or post early</li>
+                            <li>Use your state’s online portal to track mail ballot</li>
+                            <li>Address any ballot cure issues if notified</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulated Chat Assistant Section -->
+        <section id="assistant" class="assistant-section section-padding">
+            <div class="container assistant-container">
+                <div class="assistant-intro">
+                    <span class="badge">AI Support Simulator</span>
+                    <h2>Have Questions? <br>Ask CivicBot</h2>
+                    <p>Get instant answers about the election process, voting rules, terminology, and requirements. Click one of the quick topics or type your question below.</p>
+                    <div class="suggested-queries">
+                        <button class="btn btn-outline-sm chat-suggest" data-query="What is the Electoral College?">What is the Electoral College?</button>
+                        <button class="btn btn-outline-sm chat-suggest" data-query="How do I register to vote?">How do I register to vote?</button>
+                        <button class="btn btn-outline-sm chat-suggest" data-query="What ID do I need to vote?">What ID do I need to vote?</button>
+                        <button class="btn btn-outline-sm chat-suggest" data-query="What is a provisional ballot?">What is a provisional ballot?</button>
+                    </div>
+                </div>
+
+                <div class="chat-wrapper glass-card">
+                    <div class="chat-header">
+                        <div class="bot-info">
+                            <div class="bot-avatar">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2zm0 3a7 7 0 0 0-7 7c0 3.866 3.134 7 7 7s7-3.134 7-7a7 7 0 0 0-7-7zm0 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3 5.5h6v2H9v-2z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="bot-name">CivicBot</h4>
+                                <span class="bot-status"><span class="status-indicator"></span> Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message message-bot">
+                            Hello! I'm CivicBot, your guide to elections and voting. How can I help you navigate the voting process today? Try clicking one of the suggested topics or typing your own question.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <form id="chatForm" class="chat-form">
+                            <input type="text" id="chatInput" placeholder="Ask about deadlines, ID laws, terminology..." autocomplete="off" required>
+                            <button type="submit" class="btn btn-primary chat-submit-btn" aria-label="Send message">
+                                <svg viewBox="0 0 24 24" width="18" height="18">
+                                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Civic Trivia Quiz Section -->
+        <section id="quiz" class="quiz-section section-padding">
+            <div class="container quiz-container">
+                <div class="quiz-intro-card glass-card" id="quiz-intro">
+                    <span class="badge">Test Your Knowledge</span>
+                    <h2>Civic Trivia Challenge</h2>
+                    <p>How well do you understand the electoral system, rules, and history? Take our quick 5-question trivia challenge to find out and earn your Voter Readiness Certificate.</p>
+                    <button class="btn btn-primary" id="start-quiz-btn">Start Trivia Challenge</button>
+                </div>
+
+                <div class="quiz-play-card glass-card hidden" id="quiz-play">
+                    <div class="quiz-progress-bar">
+                        <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+                    </div>
+                    <div class="quiz-meta">
+                        <span class="quiz-question-num" id="quizQuestionNum">Question 1 of 5</span>
+                        <span class="quiz-score" id="quizCurrentScore">Score: 0</span>
+                    </div>
+                    <h3 class="quiz-question" id="quizQuestionText">Loading Question...</h3>
+                    <div class="quiz-options" id="quizOptions">
+                        <!-- Options injected via JavaScript -->
+                    </div>
+                    <div class="quiz-explanation hidden" id="quizExplanation">
+                        <p id="quizExplanationText">Explanation goes here.</p>
+                        <button class="btn btn-secondary" id="next-question-btn">Next Question</button>
+                    </div>
+                </div>
+
+                <div class="quiz-results-card glass-card hidden" id="quiz-results">
+                    <div class="results-trophy">🏆</div>
+                    <h2>Challenge Completed!</h2>
+                    <div class="score-display">
+                        You Scored <span id="finalScore" class="gradient-text">0</span> out of <span id="totalQuestions">5</span>
+                    </div>
+                    <p id="resultsMessage">Excellent effort! You are well on your way to becoming an informed voter.</p>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="restart-quiz-btn">Try Again</button>
+                        <a href="#planner" class="btn btn-secondary">Build Your Vote Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voting Plan Builder Section -->
+        <section id="planner" class="planner-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Personal Planner</span>
+                    <h2>Voting Plan Builder</h2>
+                    <p>Fill out the details below to generate, save, and print your customized personal election roadmap.</p>
+                </div>
+
+                <div class="planner-wrapper">
+                    <!-- Form side -->
+                    <div class="planner-form-card glass-card">
+                        <h3>Plan Details</h3>
+                        <form id="voterPlanForm">
+                            <div class="form-group">
+                                <label for="voter-name">Full Name</label>
+                                <input type="text" id="voter-name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="voter-state">State / Territory</label>
+                                    <select id="voter-state" required>
+                                        <option value="" disabled selected>Select your state</option>
+                                        <option value="AL">Alabama</option>
+                                        <option value="AK">Alaska</option>
+                                        <option value="AZ">Arizona</option>
+                                        <option value="AR">Arkansas</option>
+                                        <option value="CA">California</option>
+                                        <option value="CO">Colorado</option>
+                                        <option value="CT">Connecticut</option>
+                                        <option value="DE">Delaware</option>
+                                        <option value="FL">Florida</option>
+                                        <option value="GA">Georgia</option>
+                                        <option value="HI">Hawaii</option>
+                                        <option value="ID">Idaho</option>
+                                        <option value="IL">Illinois</option>
+                                        <option value="IN">Indiana</option>
+                                        <option value="IA">Iowa</option>
+                                        <option value="KS">Kansas</option>
+                                        <option value="KY">Kentucky</option>
+                                        <option value="LA">Louisiana</option>
+                                        <option value="ME">Maine</option>
+                                        <option value="MD">Maryland</option>
+                                        <option value="MA">Massachusetts</option>
+                                        <option value="MI">Michigan</option>
+                                        <option value="MN">Minnesota</option>
+                                        <option value="MS">Mississippi</option>
+                                        <option value="MO">Missouri</option>
+                                        <option value="MT">Montana</option>
+                                        <option value="NE">Nebraska</option>
+                                        <option value="NV">Nevada</option>
+                                        <option value="NH">New Hampshire</option>
+                                        <option value="NJ">New Jersey</option>
+                                        <option value="NM">New Mexico</option>
+                                        <option value="NY">New York</option>
+                                        <option value="NC">North Carolina</option>
+                                        <option value="ND">North Dakota</option>
+                                        <option value="OH">Ohio</option>
+                                        <option value="OK">Oklahoma</option>
+                                        <option value="OR">Oregon</option>
+                                        <option value="PA">Pennsylvania</option>
+                                        <option value="RI">Rhode Island</option>
+                                        <option value="SC">South Carolina</option>
+                                        <option value="SD">South Dakota</option>
+                                        <option value="TN">Tennessee</option>
+                                        <option value="TX">Texas</option>
+                                        <option value="UT">Utah</option>
+                                        <option value="VT">Vermont</option>
+                                        <option value="VA">Virginia</option>
+                                        <option value="WA">Washington</option>
+                                        <option value="WV">West Virginia</option>
+                                        <option value="WI">Wisconsin</option>
+                                        <option value="WY">Wyoming</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="vote-method">How will you vote?</label>
+                                    <select id="vote-method" required>
+                                        <option value="" disabled selected>Choose a method</option>
+                                        <option value="in-person">In-Person on Election Day</option>
+                                        <option value="early">Early Voting In-Person</option>
+                                        <option value="mail">Mail-In / Absentee Ballot</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="voter-reg-status">Registration Status</label>
+                                    <select id="voter-reg-status" required>
+                                        <option value="not-registered">Not Registered Yet</option>
+                                        <option value="registered">Already Registered</option>
+                                        <option value="need-update">Need to Update Address/Name</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="vote-date">Date you plan to vote</label>
+                                    <input type="date" id="vote-date" required>
+                                </div>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="planner-id-check">
+                                <label for="planner-id-check">I have checked my state's voter ID requirements.</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Generate My Voting Plan</button>
+                        </form>
+                    </div>
+
+                    <!-- Output side -->
+                    <div class="planner-preview-card glass-card">
+                        <div class="preview-placeholder" id="preview-placeholder-text">
+                            <svg viewBox="0 0 24 24" width="48" height="48" class="placeholder-icon">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" fill="currentColor"/>
+                            </svg>
+                            <h3>Plan Preview</h3>
+                            <p>Fill out the form and click "Generate My Voting Plan" to visualize and print your roadmap here.</p>
+                        </div>
+
+                        <div class="voting-plan-result hidden" id="plan-output">
+                            <div class="plan-card-header">
+                                <div>
+                                    <span class="plan-badge">My Voting Plan</span>
+                                    <h3 id="out-name">Citizen Jane</h3>
+                                </div>
+                                <div class="plan-state-badge" id="out-state">CA</div>
+                            </div>
+                            <div class="plan-card-body">
+                                <div class="plan-meta-grid">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Voting Method</span>
+                                        <span class="meta-val" id="out-method">Mail-in Ballot</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Target Date</span>
+                                        <span class="meta-val" id="out-date">Oct 24, 2026</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Registration</span>
+                                        <span class="meta-val" id="out-reg">Registered</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Voter ID Checked?</span>
+                                        <span class="meta-val" id="out-id">Yes</span>
+                                    </div>
+                                </div>
+                                <hr class="card-divider">
+                                <h4>My Personalized Checklist:</h4>
+                                <ul class="plan-checklist" id="plan-checklist-items">
+                                    <!-- Dynamic checklist items based on chosen method -->
+                                </ul>
+                            </div>
+                            <div class="plan-card-footer">
+                                <button class="btn btn-outline" id="print-plan-btn">Print Plan</button>
+                                <button class="btn btn-text" id="reset-plan-btn">Reset Plan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z" fill="currentColor"/>
+                    </svg>
+                    <span>CivicSphere</span>
+                </a>
+                <p>CivicSphere is an interactive educational toolkit. This is a non-governmental simulator. Always verify with official local and national resources such as Vote.org or your local Board of Elections before voting.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Civic Resources</h4>
+                <ul>
+                    <li><a href="https://www.vote.org" target="_blank" rel="noopener">Vote.org</a></li>
+                    <li><a href="https://www.usa.gov/how-to-vote" target="_blank" rel="noopener">USA.gov Voting Portal</a></li>
+                    <li><a href="https://www.vote411.org" target="_blank" rel="noopener">Vote411 Election Info</a></li>
+                    <li><a href="https://www.fec.gov" target="_blank" rel="noopener">Federal Election Commission</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CivicSphere. Built for interactive educational purposes. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
